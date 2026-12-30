@@ -47,14 +47,14 @@ class UpdateTest {
 }
 
 class SearchTest {
-    @Test fun all() = assertEquals("AmizonePlus",Search.query(" AmizonePlus ",false))
+    @Test fun all() = assertEquals("SampleApp",Search.query(" SampleApp ",false))
     @Test fun androidTopics() {
         val result = Search.query("music",true,Category.Media)
         assertTrue(result.contains("music topic:media-player topic:android"))
         assertTrue(result.contains("topic:android-app"))
     }
     @Test fun direct() {
-        val id = "shynxo/AmizonePlus"
+        val id = "owner/SampleApp"
         listOf(id,"https://github.com/$id","github.com/$id.git","https://github.com/$id/releases/latest")
             .forEach { assertEquals(id,Search.direct(it)) }
         assertNull(Search.direct("https://example.org/$id"))
@@ -72,14 +72,14 @@ class ChecksumTest {
 
 class OwnerSearchTest {
     @Test fun ownerForms() {
-        listOf("@shynxo", "github.com/shynxo/", " https://github.com/shynxo ", "user:shynxo")
-            .forEach { assertEquals("shynxo", Search.owner(it)) }
-        assertEquals("shynxo/AmizonePlus", Search.direct("@shynxo/AmizonePlus"))
+        listOf("@owner", "github.com/owner/", " https://github.com/owner ", "user:owner")
+            .forEach { assertEquals("owner", Search.owner(it)) }
+        assertEquals("owner/SampleApp", Search.direct("@owner/SampleApp"))
     }
 
     @Test fun separateFromKeywordAndRepoSearch() {
-        assertEquals("shynxo", Search.candidate("shynxo"))
-        listOf("shynxo", "@", "@../", "@-bad", "https://github.com/shynxo/AmizonePlus",
-            "https://example.org/shynxo", "@two words").forEach { assertNull(Search.owner(it)) }
+        assertEquals("owner", Search.candidate("owner"))
+        listOf("owner", "@", "@../", "@-bad", "https://github.com/owner/SampleApp",
+            "https://example.org/owner", "@two words").forEach { assertNull(Search.owner(it)) }
     }
 }

@@ -4,7 +4,7 @@
 
 [Watch the 20-second trailer](media/RepoStore-v1.mp4) · [Build from source](#build-from-source) · [Device testing and architecture](docs/development.md)
 
-![RepoStore showing the featured app picker, release details, Games, Web Apps and Reads](media/RepoStore-preview.gif)
+![RepoStore for Android — search, releases, and update tracking](media/RepoStore-preview.gif)
 
 RepoStore is a Kotlin and Jetpack Compose app for Android 8.0 and newer. It reads public releases directly from GitHub. You can browse as a guest or sign in with GitHub for higher request limits and access to your starred projects.
 
@@ -14,10 +14,10 @@ In **Apps**, type a name, paste a GitHub URL, or jump straight to a developer’
 
 | Try this | What happens |
 | --- | --- |
-| `AntennaPod` | Search by name. Switch to **All repos** to include projects without Android topics. |
-| `@shynxo` | Browse public repositories by owner, including projects without an APK. |
-| `shynxo/AmizonePlus` | Open a specific repository without relying on topic search. |
-| `https://github.com/localsend/localsend` | Look up a project from a shared link. |
+| `music player` | Search by name. Switch to **All repos** to include projects without Android topics. |
+| `@owner` | Browse public repositories by owner, including projects without an APK. |
+| `owner/project` | Open a specific repository without relying on topic search. |
+| `https://github.com/owner/project` | Look up a project from a shared link. |
 
 Hold a release or repository card to browse the owner, copy the link, or share it. Open a project to review its version, file size, release notes, and available APKs.
 
@@ -67,7 +67,7 @@ For a bug report, include the Android version, RepoStore version, public reposit
 
 ## Credits
 
-RepoStore uses Jetpack Compose, Material 3, Room, WorkManager, Coil, OkHttp, and Haze. The interface uses [Pixelify Sans](app/src/main/assets/fonts/PixelifySans-OFL.txt), [Space Grotesk](https://github.com/google/fonts/tree/main/ofl/spacegrotesk), and [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope). The build packages the fonts with their SIL Open Font License notices. Featured projects and their logos belong to their respective owners.
+RepoStore uses Jetpack Compose, Material 3, Room, WorkManager, Coil, OkHttp, and Haze. The interface uses [Pixelify Sans](app/src/main/assets/fonts/PixelifySans-OFL.txt), Space Grotesk, and Manrope. The build packages the fonts with their SIL Open Font License notices. Featured projects and their logos belong to their respective owners.
 
 ## License
 
