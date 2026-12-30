@@ -63,8 +63,6 @@ Check the publisher and release on GitHub. RepoStore checks the five most recent
 
 ## Contributing
 
-Contributions made with help from **OpenAI Codex** or **Anthropic Claude** are welcome. Review any AI-generated changes and describe how you tested them in your pull request.
-
 For a bug report, include the Android version, RepoStore version, public repository link if relevant, and steps to reproduce. Remove account details and device codes from screenshots. For code changes, run the unit tests and the relevant [device checks](docs/development.md).
 
 ## Credits
