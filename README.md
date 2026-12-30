@@ -1,0 +1,70 @@
+# RepoStore
+
+**Find Android apps on GitHub, choose a compatible APK, and keep track of new releases.**
+
+[Watch the 20-second trailer](media/RepoStore-v1.mp4) · [Build from source](#build-from-source) · [Device testing and architecture](docs/development.md)
+
+![RepoStore showing the featured app picker, release details, Games, Web Apps and Reads](media/RepoStore-preview.gif)
+
+RepoStore is a Kotlin and Jetpack Compose app for Android 8.0 and newer. It reads public releases directly from GitHub. You can browse as a guest or sign in with GitHub for higher request limits and access to your starred projects.
+
+## Find a project
+
+In **Apps**, type a name, paste a GitHub URL, or jump straight to a developer’s public projects.
+
+| Try this | What happens |
+| --- | --- |
+| `AntennaPod` | Search by name. Switch to **All repos** to include projects without Android topics. |
+| `@shynxo` | Browse public repositories by owner, including projects without an APK. |
+| `shynxo/AmizonePlus` | Open a specific repository without relying on topic search. |
+| `https://github.com/localsend/localsend` | Look up a project from a shared link. |
+
+Hold a release or repository card to browse the owner, copy the link, or share it. Open a project to review its version, file size, release notes, and available APKs.
+
+## Explore and update
+
+- **Apps** features interactive picks, recent releases, and shortcuts to Library and Updates.
+- **Games**, **Web Apps**, and **Reads** have their own feeds and filters.
+- **Library** tracks installations made through RepoStore. Background checks can notify you when a new version is available.
+- **Account** includes preview releases, Wi-Fi-only downloads, notifications, and Calm motion.
+
+## Build from source
+
+Version **1.0.0** is available here as source. The release build produces an unsigned APK that needs signing before installation.
+
+1. Clone the repository and open it in Android Studio.
+2. Install Android SDK Platform 37 and Platform Tools. Use JDK 21 and the included Gradle wrapper. The first build needs an internet connection.
+3. Run the tests and build a debug APK from the project root.
+
+```sh
+./gradlew :app:testDebugUnitTest :app:assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. On Windows, use `gradlew.bat`. On Linux or macOS, connect one authorized USB device and run `./install-phone.sh` to test, install, and launch the debug build.
+
+| Build | Application ID | Gradle task |
+| --- | --- | --- |
+| Debug | `com.repostore.app.m1` | `:app:assembleDebug` |
+| Release | `com.repostore.app` | `:app:assembleRelease` |
+
+### Optional GitHub sign-in
+
+Guest mode works without credentials. For sign-in, register an OAuth app in [GitHub developer settings](https://github.com/settings/developers), enable **Device Flow**, and add the public client ID to the root `local.properties` file alongside your Android SDK path.
+
+```properties
+GITHUB_CLIENT_ID=your_public_client_id
+```
+
+Rebuild after changing this file. The client ID is compiled into the app. Keep client secrets, access tokens, and signing keys out of the project.
+
+## Before installing an APK
+
+Check the publisher and release on GitHub. RepoStore checks the five most recent releases and looks for an eligible APK. **Source only** means no APK was found in that window. Split bundles and private release assets are unsupported. A matching checksum can help detect corruption, but it cannot establish publisher identity.
+
+## Contributing
+
+For a bug report, include the Android version, RepoStore version, public repository link if relevant, and steps to reproduce. Remove account details and device codes from screenshots. For code changes, run the unit tests and the relevant [device checks](docs/development.md).
+
+## Credits
+
+RepoStore uses Jetpack Compose, Material 3, Room, WorkManager, Coil, OkHttp, and Haze. The interface uses [Pixelify Sans](app/src/main/assets/fonts/PixelifySans-OFL.txt), [Space Grotesk](https://github.com/google/fonts/tree/main/ofl/spacegrotesk), and [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope). The build packages the fonts with their SIL Open Font License notices. Featured projects and their logos belong to their respective owners.
