@@ -68,3 +68,7 @@ For a bug report, include the Android version, RepoStore version, public reposit
 ## Credits
 
 RepoStore uses Jetpack Compose, Material 3, Room, WorkManager, Coil, OkHttp, and Haze. The interface uses [Pixelify Sans](app/src/main/assets/fonts/PixelifySans-OFL.txt), [Space Grotesk](https://github.com/google/fonts/tree/main/ofl/spacegrotesk), and [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope). The build packages the fonts with their SIL Open Font License notices. Featured projects and their logos belong to their respective owners.
+
+## License
+
+RepoStore’s original source code is available under the [MIT License](LICENSE). Third-party components and fonts retain their respective licenses.
