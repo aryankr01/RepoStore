@@ -2,11 +2,29 @@
 
 **Find Android apps on GitHub, choose a compatible APK, and keep track of new releases.**
 
-[Watch the 20-second trailer](media/RepoStore-v1.mp4) · [Build from source](#build-from-source) · [Device testing and architecture](docs/development.md)
-
-![RepoStore for Android — search, releases, and update tracking](media/RepoStore-preview.gif)
+[Watch the 42-second walkthrough](media/RepoStore-walkthrough.mp4) · [Watch the original teaser](media/RepoStore-v1.mp4) · [Build from source](#build-from-source) · [Device testing](docs/development.md)
 
 RepoStore is a Kotlin and Jetpack Compose app for Android 8.0 and newer. It reads public releases directly from GitHub. You can browse as a guest or sign in with GitHub for higher request limits and access to your starred projects.
+
+## See how it works
+
+These screenshots come from RepoStore’s Android UI running on a phone in guest mode. A separate demo build supplied fictional projects, release notes, file sizes, and star counts. The status bar and system navigation area are cropped out.
+
+| Pick an app | Inspect a release | Compare APKs |
+| :---: | :---: | :---: |
+| [![Apps tab with featured tickets and recent releases](media/screenshots/home.png)](media/screenshots/home.png) | [![Release details with version, size, architecture and notes](media/screenshots/detail.png)](media/screenshots/detail.png) | [![APK picker with recommended arm64 and universal builds](media/screenshots/variants.png)](media/screenshots/variants.png) |
+| **Hold a release** | **Browse an owner** | **Reduce motion** |
+| [![Long-press menu for browsing, copying or sharing](media/screenshots/menu.png)](media/screenshots/menu.png) | [![Owner search showing three sample projects](media/screenshots/owner.png)](media/screenshots/owner.png) | [![Account settings with Calm motion enabled](media/screenshots/calm.png)](media/screenshots/calm.png) |
+
+The [guided walkthrough](media/RepoStore-walkthrough.mp4) uses still screenshots with added tap markers. It shows the steps, not real-time performance. It stops before downloading or installing an APK.
+
+| Time | What to try |
+| --- | --- |
+| 0:00 | Tap a ticket behind the featured pick, then open the new front ticket. |
+| 0:07 | Tap **Choose APK** to compare the recommended build with the universal one. |
+| 0:14 | Expand **Show more** to read the release notes. |
+| 0:21 | Hold a recent release and choose **Browse** to see the owner’s projects. |
+| 0:28 | Open **Account**, scroll to **Appearance**, and turn on **Calm motion**. |
 
 ## Find a project
 
