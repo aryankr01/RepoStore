@@ -46,6 +46,11 @@ class MainActivity : ComponentActivity() {
                     if (Build.VERSION.SDK_INT >= 33) notifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
                     return
                 }
+                Action.Click.ViewRelease -> {
+                    val tag = vm.state.value.updateTag ?: return
+                    val repo = com.repostore.app.domain.SelfUpdate.REPO
+                    Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/$repo/releases/tag/$tag"))
+                }
                 is Action.Readme -> Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/${action.repo}#readme"))
                 is Action.Remove -> Intent(Intent.ACTION_DELETE,Uri.parse("package:${action.pkg}"))
                 is Action.Open -> checkNotNull(packageManager.getLaunchIntentForPackage(action.pkg))

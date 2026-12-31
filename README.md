@@ -48,7 +48,11 @@ Hold a release or repository card to browse the owner, copy the link, or share i
 
 ## Build from source
 
-For a signed APK and its SHA-256 checksum, see [RepoStore v1.0.0](https://github.com/aryankr01/RepoStore/releases/tag/v1.0.0). Local release builds are unsigned by default.
+For a signed APK and its SHA-256 checksum, see [RepoStore v1.0.1](https://github.com/aryankr01/RepoStore/releases/tag/v1.0.1). If you have v1.0.0, download the new APK and install it over your existing copy.
+
+Starting with v1.0.1, RepoStore checks for a newer stable APK when you open or return to the app, up to once every six hours per session. Dismissing the prompt hides it for that version. Use **Account → RepoStore → Check for updates** anytime to check again or open the release on GitHub. You choose when to download and install it.
+
+Local release builds are unsigned by default.
 
 1. Clone the repository and open it in Android Studio.
 2. Install Android SDK Platform 37 and Platform Tools. Use JDK 21 and the included Gradle wrapper. The first build needs an internet connection.

@@ -67,9 +67,8 @@ internal fun AccountScreen(state:SessionState,onEvent:(Event)->Unit,store:StoreS
                             Status(store,send,detail=false)
                         }
                         StoreShortcuts(store,library,updates)
+                        RepoStoreUpdates(store, send)
                         AccountSettings(store,send,signedIn)
-                        Text("RepoStore "+BuildConfig.VERSION_NAME,style=MaterialTheme.typography.bodySmall,
-                            color=Night.onSurfaceVariant)
                         if(signedIn) TextButton(onClick={ confirm=true },
                             modifier=Modifier.fillMaxWidth()) {
                             Text("Sign out",color=Night.error)
@@ -155,6 +154,40 @@ private fun SettingsCard(name:String,content:@Composable ColumnScope.()->Unit) {
             Text(name,style=MaterialTheme.typography.titleMedium,color=MatteBlue)
             Spacer(Modifier.height(Small))
             content()
+        }
+    }
+}
+
+@Composable
+private fun RepoStoreUpdates(store: StoreState, send: (Action) -> Unit) {
+    val calm = LocalAppearance.current.reduced
+    val checking = store.selfCheck == CheckStatus.Checking
+    SettingsCard("RepoStore") {
+        Text("Installed  ·  v${BuildConfig.VERSION_NAME}", color = Night.onSurfaceVariant)
+        androidx.compose.animation.Crossfade(
+            targetState = store.selfCheck, animationSpec = tween(if (calm) 0 else 220),
+            label = "Release status"
+        ) { status ->
+            Text(when (status) {
+                CheckStatus.Idle -> "Check GitHub for a new version"
+                CheckStatus.Checking -> "Checking GitHub…"
+                CheckStatus.Current -> "You’re up to date"
+                CheckStatus.Available -> "${store.updateTag} is available"
+                CheckStatus.Failed -> "Couldn’t check GitHub. Try again."
+            }, modifier = Modifier.padding(vertical = Small), color = Night.onSurface)
+        }
+        store.updateTag?.let { tag ->
+            Button(onClick = { send(Action.Click.ViewRelease) }, modifier = Modifier.fillMaxWidth()) {
+                Text("View $tag on GitHub")
+            }
+        }
+        OutlinedButton(onClick = { send(Action.Click.CheckNow) }, enabled = !checking,
+            modifier = Modifier.fillMaxWidth()) {
+            if (checking && !calm) {
+                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                Spacer(Modifier.width(Small))
+            }
+            Text(if (checking) "Checking…" else "Check for updates")
         }
     }
 }

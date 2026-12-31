@@ -1,6 +1,9 @@
 package com.repostore.app.ui.screens
 
 import android.os.Build
+import android.os.SystemClock
+import com.repostore.app.BuildConfig
+import kotlinx.serialization.json.Json
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.repostore.app.AppContainer
@@ -13,7 +16,12 @@ import kotlinx.coroutines.flow.*
 
 enum class Shelf { Popular, Recent, Starred }
 
+enum class CheckStatus { Idle, Checking, Current, Available, Failed }
+
 data class StoreState(
+    val selfCheck: CheckStatus = CheckStatus.Idle,
+    val updateTag: String? = null,
+    val showUpdate: Boolean = false,
     val text: String = "", val focused: Boolean = false, val android: Boolean = true,
     val category: Category? = null, val sort: Sort = Sort.Best, val showAll: Boolean = false,
     val history: List<String> = emptyList(), val page: Int = 1, val more: Boolean = false,
@@ -52,7 +60,7 @@ sealed interface Action {
     data class Readme(val repo: String) : Action
     enum class Click : Action {
         Search, More, ShowAll, Retry, Variants, Install, Cancel, Permission, RetryInstall, SkipFailed,
-        Refresh, UpdateAll, Dismiss, Failed, Notifications
+        AutoCheck, CheckNow, HideUpdate, ViewRelease, Refresh, UpdateAll, Dismiss, Failed, Notifications
     }
 }
 
@@ -95,7 +103,37 @@ class StoreViewModel(private val app: AppContainer) : ViewModel() {
         search()
     }
 
+    private var lastCheck: Long? = null
+    private var selfJob: Job? = null
+
+    private fun checkSelf(manual: Boolean) {
+        if (selfJob?.isActive == true) return
+        val now = SystemClock.elapsedRealtime()
+        if (!manual && lastCheck?.let { now - it < 6 * 60 * 60_000L } == true) return
+        change { copy(selfCheck = CheckStatus.Checking) }
+        selfJob = viewModelScope.launch {
+            try {
+                val body = api.get("repos/${SelfUpdate.REPO}/releases/latest", force = true)
+                val release = Json { ignoreUnknownKeys = true }.decodeFromString(Release.serializer(), body)
+                val tag = SelfUpdate.available(release, BuildConfig.VERSION_NAME)
+                val prompt = tag != null && app.updatePrefs.getString("dismissed", null) != tag
+                lastCheck = now
+                change {
+                    copy(selfCheck = if (tag == null) CheckStatus.Current else CheckStatus.Available,
+                        updateTag = tag, showUpdate = prompt)
+                }
+            } catch (e: CancellationException) {
+                change { copy(selfCheck = CheckStatus.Idle) }
+                throw e
+            } catch (_: Exception) {
+                change { copy(selfCheck = CheckStatus.Failed) }
+            }
+        }
+    }
+
     fun leave() {
+        selfJob?.cancel()
+        lastCheck = null
         query?.cancel()
         detail?.cancel()
         change { StoreState(options = options, library = library, transfer = transfer,
@@ -162,6 +200,12 @@ class StoreViewModel(private val app: AppContainer) : ViewModel() {
     fun onAction(event: Action) {
         val s = state.value
         when (event) {
+            Action.Click.AutoCheck -> checkSelf(false)
+            Action.Click.CheckNow -> checkSelf(true)
+            Action.Click.HideUpdate -> {
+                app.updatePrefs.edit().putString("dismissed", s.updateTag).apply()
+                change { copy(showUpdate = false) }
+            }
             is Action.Text -> { change { copy(text = event.input,category = null) }; search(typing = true) }
             is Action.Focus -> change { copy(focused = event.active) }
             is Action.Android -> { change { copy(android = event.active) }; search() }

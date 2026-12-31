@@ -49,6 +49,12 @@ fun Root(state: SessionState, store: StoreState, coldStart: Boolean, session: (E
     val appearance = LocalAppearance.current
     var showingLogo by remember { mutableStateOf(coldStart && !appearance.reduced) }
     val inStore = state.phase == Phase.SIGNED_IN || state.phase == Phase.GUEST
+    if (inStore) {
+        androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
+            dispatch(Action.Click.AutoCheck)
+            onPauseOrDispose { }
+        }
+    }
     val nav = if (inStore) rememberNavController() else null
     val route = nav?.currentBackStackEntryAsState()?.value?.destination?.route
     val active = Tab.entries.firstOrNull { it.name == route }
@@ -68,6 +74,19 @@ fun Root(state: SessionState, store: StoreState, coldStart: Boolean, session: (E
             launch?.let { target ->
                 if (active == Tab.Web) PortalTransition(target,appearance.reduced) { launch=null }
                 else LaunchedEffect(target) { launch=null }
+            }
+            if (inStore && !showingLogo && store.showUpdate && store.transfer == null &&
+                store.updateTag != null && !store.variants && !store.focused) {
+                val dismiss = { dispatch(Action.Click.HideUpdate) }
+                AlertDialog(
+                    onDismissRequest = dismiss,
+                    title = { Text("RepoStore ${store.updateTag} is ready") },
+                    text = { Text("See what changed and download the APK from GitHub. You can also find this release in Account.") },
+                    confirmButton = {
+                        Button(onClick = { dispatch(Action.Click.ViewRelease); dismiss() }) { Text("View release") }
+                    },
+                    dismissButton = { TextButton(onClick = dismiss) { Text("Dismiss") } }
+                )
             }
             if (showingLogo) BootOverlay { showingLogo = false }
         }

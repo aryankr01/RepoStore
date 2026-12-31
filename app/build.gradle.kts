@@ -19,8 +19,8 @@ android {
         applicationId = "com.repostore.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 8
-        versionName = "1.0.0"
+        versionCode = 9
+        versionName = "1.0.1"
         buildConfigField("String", "GITHUB_CLIENT_ID", "\"${clientId}\"")
     }
     buildTypes {

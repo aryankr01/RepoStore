@@ -28,6 +28,7 @@ class RepoStoreApp : Application(), ImageLoaderFactory {
 }
 
 class AppContainer(app: Application) {
+    val updatePrefs = app.getSharedPreferences("self_update", 0)
     val clientId = BuildConfig.GITHUB_CLIENT_ID
     private val http = OkHttpClient.Builder().followRedirects(false)
         .callTimeout(30, TimeUnit.SECONDS).build()

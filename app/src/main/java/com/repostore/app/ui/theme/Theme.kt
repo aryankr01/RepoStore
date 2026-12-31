@@ -43,8 +43,12 @@ fun RepoStoreTheme(content: @Composable () -> Unit) {
         onDispose { context.contentResolver.unregisterContentObserver(observer) }
     }
     val typography = remember {
+        @OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
         fun family(resource: Int, vararg weights: Int) =
-            FontFamily(weights.map { Font(resource, FontWeight(it)) })
+            FontFamily(weights.map {
+                Font(resource, FontWeight(it),
+                    variationSettings = FontVariation.Settings(FontVariation.weight(it)))
+            })
         storeTypography(family(R.font.space_grotesk, 700), family(R.font.manrope, 400, 500, 600, 700))
     }
     CompositionLocalProvider(LocalAppearance provides prefs) {
