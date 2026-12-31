@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.repostore.app.R
 
 class Appearance(context: android.content.Context) {
     private val settings = context.getSharedPreferences("appearance",0)
@@ -41,14 +42,10 @@ fun RepoStoreTheme(content: @Composable () -> Unit) {
             android.provider.Settings.Global.ANIMATOR_DURATION_SCALE),false,observer)
         onDispose { context.contentResolver.unregisterContentObserver(observer) }
     }
-    val typography = remember(context) {
-        val assets = context.assets
-        val files = assets.list("fonts").orEmpty()
-        fun family(name: String, vararg weights: Int): FontFamily {
-            if ("$name.ttf" !in files) return FontFamily.SansSerif
-            return FontFamily(weights.map { Font("fonts/$name.ttf", assets, FontWeight(it)) })
-        }
-        storeTypography(family("SpaceGrotesk", 700), family("Manrope", 400, 500, 600, 700))
+    val typography = remember {
+        fun family(resource: Int, vararg weights: Int) =
+            FontFamily(weights.map { Font(resource, FontWeight(it)) })
+        storeTypography(family(R.font.space_grotesk, 700), family(R.font.manrope, 400, 500, 600, 700))
     }
     CompositionLocalProvider(LocalAppearance provides prefs) {
         MaterialTheme(colorScheme = Night, typography = typography,

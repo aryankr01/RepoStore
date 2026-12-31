@@ -1,5 +1,3 @@
-import java.io.IOException
-import java.net.URI
 import java.util.Properties
 
 plugins {
@@ -61,70 +59,4 @@ dependencies {
     implementation(libs.coroutines)
     implementation(libs.json)
     testImplementation(libs.junit)
-}
-
-// Both variants package the same fonts. AGP connects the asset merge tasks
-// to this output through the Variant API.
-abstract class PrepareStoreFonts : DefaultTask() {
-    @get:OutputDirectory abstract val outputDir: DirectoryProperty
-    @get:Input abstract val revision: Property<String>
-    @get:Input abstract val offline: Property<Boolean>
-
-    @TaskAction
-    fun prepare() {
-        val root = outputDir.get().dir("fonts").asFile
-        root.mkdirs()
-        for (family in listOf("SpaceGrotesk", "Manrope")) {
-            val base = "https://raw.githubusercontent.com/google/fonts/${revision.get()}/ofl/${family.lowercase()}"
-            for ((remote, localName) in listOf("OFL.txt" to "$family-OFL.txt",
-                "$family%5Bwght%5D.ttf" to "$family.ttf")) {
-                val file = root.resolve(localName)
-                if (file.isFile && file.length() > 0) continue
-                if (offline.get()) {
-                    logger.warn("Missing $localName in offline mode. Using the system font for $family.")
-                    break
-                }
-                try {
-                    val connection = URI("$base/$remote").toURL().openConnection().apply {
-                        connectTimeout = 15000
-                        readTimeout = 30000
-                    }
-                    val bytes = connection.getInputStream().use { it.readBytes() }
-                    val valid = if (localName.endsWith(".ttf")) {
-                        bytes.size > 10000 && bytes.take(4) == listOf<Byte>(0, 1, 0, 0)
-                    } else {
-                        bytes.decodeToString().contains("SIL OPEN FONT LICENSE", ignoreCase = true)
-                    }
-                    if (!valid) throw IOException("Invalid $localName")
-                    file.writeBytes(bytes)
-                } catch (error: IOException) {
-                    file.delete()
-                    logger.warn("Could not bundle $localName (${error.message}). Using the system font for $family.")
-                    break
-                }
-            }
-        }
-    }
-}
-
-val offlineBuild = gradle.startParameter.isOffline
-val fontRevision = "85f52fd19ff9649d8d173a9401c289e0f59befab"
-val fontAssets = layout.buildDirectory.dir("generated/repostoreFonts/$fontRevision")
-val prepareStoreFonts = tasks.register<PrepareStoreFonts>("prepareStoreFonts") {
-    outputDir.set(fontAssets)
-    revision.set(fontRevision)
-    offline.set(offlineBuild)
-    // Retry on the next build if a network failure left a font unavailable.
-    outputs.upToDateWhen {
-        val fonts = outputDir.get().dir("fonts").asFile
-        listOf("SpaceGrotesk", "Manrope").all { family ->
-            fonts.resolve("$family.ttf").isFile && fonts.resolve("$family-OFL.txt").isFile
-        }
-    }
-}
-
-androidComponents {
-    onVariants { variant ->
-        variant.sources.assets?.addGeneratedSourceDirectory(prepareStoreFonts, PrepareStoreFonts::outputDir)
-    }
 }

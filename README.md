@@ -48,7 +48,7 @@ Hold a release or repository card to browse the owner, copy the link, or share i
 
 ## Build from source
 
-Version **1.0.0** is available here as source. The release build produces an unsigned APK that needs signing before installation.
+For a signed APK and its SHA-256 checksum, see [RepoStore v1.0.0](https://github.com/aryankr01/RepoStore/releases/tag/v1.0.0). Local release builds are unsigned by default.
 
 1. Clone the repository and open it in Android Studio.
 2. Install Android SDK Platform 37 and Platform Tools. Use JDK 21 and the included Gradle wrapper. The first build needs an internet connection.
