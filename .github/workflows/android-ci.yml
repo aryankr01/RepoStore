@@ -22,9 +22,8 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: gradle
-      - uses: android-actions/setup-android@v3
       - name: Install Android SDK platform
-        run: sdkmanager "platforms;android-37.0" "build-tools;36.0.0"
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0"'
       - name: Run unit tests and build the guest app
         run: ./gradlew --no-daemon --max-workers=2 :app:testDebugUnitTest :app:assembleDebug
       - name: Save test reports
