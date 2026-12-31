@@ -31,4 +31,4 @@ The live download and remaining update queue are process-local. Keep the app ope
 
 ## Continuous integration
 
-The [Android workflow](android-ci.yml) runs JVM tests and assembles a guest debug build on pushes to main and pull requests. To enable it, move the file to `.github/workflows/android.yml` with an account authorized to manage GitHub Actions workflows. No OAuth client ID is required.
+The [Android workflow](../.github/workflows/android-ci.yml) runs JVM tests and assembles a guest debug build on pushes to main and pull requests. No OAuth client ID is required.
